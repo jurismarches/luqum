@@ -407,17 +407,28 @@ class ElasticsearchTreeTransformerTestCase(TestCase):
         tree = SearchField("foo", Proximity(Phrase('"spam and eggs"'), 1))
         result = self.transformer(tree)
         expected = {"match_phrase": {
-            "foo": {"query": "spam and eggs", "slop": 1.0}
+            "foo": {"query": "spam and eggs", "slop": 1}
         }}
         self.assertDictEqual(result, expected)
+        self.assertIs(type(result["match_phrase"]["foo"]["slop"]), int)
 
     def test_should_transform_proximity_in_search_field(self):
         tree = SearchField("spam", Proximity(Phrase('"Life of Bryan"'), 1))
         result = self.transformer(tree)
         expected = {"match_phrase": {
-            "spam": {"query": "Life of Bryan", "slop": 1.0}
+            "spam": {"query": "Life of Bryan", "slop": 1}
         }}
         self.assertDictEqual(result, expected)
+        self.assertIs(type(result["match_phrase"]["spam"]["slop"]), int)
+
+    def test_should_transform_proximity_degree_as_int(self):
+        tree = SearchField("spam", Proximity(Phrase('"dog grooming"'), 10))
+        result = self.transformer(tree)
+        expected = {"match_phrase": {
+            "spam": {"query": "dog grooming", "slop": 10}
+        }}
+        self.assertDictEqual(result, expected)
+        self.assertIs(type(result["match_phrase"]["spam"]["slop"]), int)
 
     def test_should_transform_proximity_in_fuzzy_for_term(self):
         tree = SearchField("not_analyzed_field", Proximity(Phrase('"Life of Bryan"'), 2))
