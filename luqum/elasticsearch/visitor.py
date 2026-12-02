@@ -374,7 +374,7 @@ class ElasticsearchQueryBuilder(TreeVisitor):
     def visit_proximity(self, node, context):
         ephrase, = self.generic_visit(node, context)
         if self._is_analyzed(context):
-            ephrase.slop = float(node.degree)
+            ephrase.slop = int(node.degree)
         else:
             # on a term query the ~ is always fuziness
             ephrase.fuzziness = float(node.degree)

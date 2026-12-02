@@ -86,8 +86,9 @@ class ElasticsearchTreeTransformerTestCase(TestCase):
         result = self.transformer(tree)
         self.assertEqual(
             result,
-            {"match_phrase": {"spam": {"query": "foo bar", "_name": "a", 'slop': 1.0}}},
+            {"match_phrase": {"spam": {"query": "foo bar", "_name": "a", 'slop': 1}}},
         )
+        self.assertIs(type(result["match_phrase"]["spam"]["slop"]), int)
 
     def test_named_queries_boost(self):
         tree = SearchField("text", Boost(Phrase('"foo bar"'), force=2))
