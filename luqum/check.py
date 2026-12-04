@@ -44,7 +44,8 @@ class LuceneCheck:
     SIMPLE_EXPR_FIELDS = (
         tree.Boost, tree.Proximity, tree.Fuzzy, tree.Word, tree.Phrase)
 
-    FIELD_EXPR_FIELDS = tuple(list(SIMPLE_EXPR_FIELDS) + [tree.FieldGroup])
+    FIELD_EXPR_FIELDS = tuple(
+        list(SIMPLE_EXPR_FIELDS) + [tree.FieldGroup, tree.Range, tree.OpenRange])
 
     def __init__(self, zeal=0):
         self.zeal = zeal
@@ -72,6 +73,9 @@ class LuceneCheck:
 
     def check_range(self, item, parents):
         # TODO check lower bound <= higher bound taking into account wildcard and numbers
+        return iter([])
+
+    def check_open_range(self, item, parents):
         return iter([])
 
     def check_phrase(self, item, parents):
