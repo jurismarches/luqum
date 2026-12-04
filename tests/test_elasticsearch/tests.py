@@ -123,6 +123,16 @@ class ElasticsearchTreeTransformerTestCase(TestCase):
         with self.assertRaises(OrAndAndOnSameLevel):
             self.transformer(tree)
 
+    def test_should_raise_when_or_and_single_child_and_on_same_level(self):
+        # an operation with a single child must not break the error message (#106)
+        tree = OrOperation(
+            Word('spam'),
+            AndOperation(Word('eggs'))
+        )
+        with self.assertRaises(OrAndAndOnSameLevel) as raised:
+            self.transformer(tree)
+        self.assertEqual(str(raised.exception), 'eggs')
+
     def test_should_raise_when_or_and_and_on_same_level2(self):
         tree = UnknownOperation(
             Word('spam'),
